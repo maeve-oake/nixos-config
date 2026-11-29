@@ -54,6 +54,9 @@ in
       };
     };
 
+    # prevent hibernation conflict
+    systemd.services.rsync-job-screenshots.after = [ "systemd-suspend-then-hibernate.service" ];
+
     fileSystems =
       (mkMounts "share.lan.ci" config.age.secrets."samba-client/maeve-mynah".path {
         "/mnt/mynah/maeve" = "maeve";
