@@ -109,7 +109,17 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-cuda;
+    # TODO: remove once https://github.com/NixOS/nixpkgs/pull/594247 reaches nixos-unstable.
+    package =
+      let
+        nvml = pkgs.cudaPackages.cuda_nvml_dev;
+      in
+      (pkgs.ollama-cuda.override {
+        buildEnv = args: pkgs.buildEnv (args // { paths = args.paths ++ [ (pkgs.lib.getLib nvml) ]; });
+      }).overrideAttrs
+        (old: {
+          buildInputs = old.buildInputs ++ [ nvml ];
+        });
   };
 
   monitoring = {
