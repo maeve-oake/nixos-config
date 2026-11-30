@@ -9,8 +9,8 @@
     inputs.self.nixosModules.default
     inputs.decider-efi.nixosModules.default
     ./hardware-configuration.nix
-    ./streaming.nix
-    # ./network.nix
+    # ./streaming.nix // moonshine was causing rebuild errors
+    # ./network.nix // bonded sfp + eth was causing issues
   ];
 
   infra.deploy.auto = true;
