@@ -64,7 +64,7 @@
         (microsoft-edge.override {
           commandLineArgs = [
             "--enable-features=TouchpadOverscrollHistoryNavigation${lib.optionalString config.hardware.nvidia.enabled ",Vulkan,VulkanFromANGLE"}"
-            "--disable-features=GlobalShortcutsPortal,msFeatureGroupNewLookAndFeelHoldout" # https://issues.chromium.org/issues/404298968
+            "--disable-features=GlobalShortcutsPortal,msFeatureGroupNewLookAndFeelHoldout,ElasticOverscroll" # https://issues.chromium.org/issues/404298968
           ]
           ++ lib.optionals config.hardware.nvidia.enabled [
             # Edge's Vulkan initialization fails on Wayland with NVIDIA.
