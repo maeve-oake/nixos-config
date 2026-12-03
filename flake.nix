@@ -1,8 +1,11 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-    nix-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
@@ -20,6 +23,11 @@
       flake = false;
     };
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     apple-silicon-support = {
       url = "github:nix-community/nixos-apple-silicon";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,6 +43,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    agenix-rekey = {
+      url = "github:oddlama/agenix-rekey";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,53 +56,35 @@
     nix-things = {
       url = "github:oake/nix-things";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nix-unstable.follows = "nix-unstable";
+    };
+
+    nixbot = {
+      url = "github:Mic92/nixbot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    decider-efi = {
+      url = "github:anna-oake/decider.efi";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
   outputs =
     inputs:
     let
-      inherit (inputs.nixpkgs) lib;
-
-      mkHost =
-        system: hostname:
-        let
-          builder =
-            if system == "darwin" then inputs.nix-darwin.lib.darwinSystem else inputs.nixpkgs.lib.nixosSystem;
-          config = builder {
-            specialArgs = { inherit inputs; };
-            modules = [
-              ./hosts/${system}/${hostname}
-              ./common
-              ./common/${system}
-              { config._module.args = { inherit hostname; }; }
-            ];
-          };
-          key = "${system}Configurations";
-          drv = config.config.system.build.toplevel;
-        in
-        {
-          ${key} = {
-            ${hostname} = config;
-          };
-
-          checks = {
-            ${drv.system} = {
-              ${hostname} = drv;
-            };
-          };
-        };
-
-      systems = builtins.attrNames (builtins.readDir ./hosts);
-
-      hosts = builtins.concatMap (
-        system:
-        let
-          hostnames = builtins.attrNames (builtins.readDir (./hosts + "/${system}"));
-        in
-        map (hostname: mkHost system hostname) hostnames
-      ) systems;
-
+      blueprint = inputs.nix-things.lib.mkFlake {
+        inherit inputs;
+        nixpkgs.overlays = [
+          inputs.nix-vscode-extensions.overlays.default
+        ];
+      };
     in
-    builtins.foldl' lib.recursiveUpdate { } hosts;
+    blueprint
+    // {
+      agenix-rekey = inputs.agenix-rekey.configure {
+        userFlake = inputs.self;
+        nixosConfigurations = blueprint.nixosConfigurations // blueprint.darwinConfigurations;
+        agePackage = p: p.age;
+      };
+    };
 }
