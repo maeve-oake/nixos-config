@@ -38,6 +38,8 @@
     };
     evalWorkerCount = 6;
     evalMaxMemorySize = 3072;
+    buildTimeout = 12 * 60 * 60;
+    buildMaxSilentTime = 3 * 60 * 60;
     branches.all-branches = {
       matchGlob = "*";
       registerGCRoots = false;
