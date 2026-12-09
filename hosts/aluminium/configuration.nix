@@ -8,6 +8,7 @@
   imports = [
     inputs.self.nixosModules.default
     ./hardware-configuration.nix
+    ./apps.nix
   ];
 
   infra.deploy = {
@@ -41,14 +42,6 @@
 
   # decouple gnome keyring from pam
   security.pam.services.login.enableGnomeKeyring = lib.mkForce false;
-
-  programs.teams-for-linux = {
-    enable = true;
-    settings.disablePinch = true;
-    watchcat.enable = true;
-  };
-
-  programs.framework-privacy-bar.enable = true;
 
   # Do not remove
   system.stateVersion = "24.05";
