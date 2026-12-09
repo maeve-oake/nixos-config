@@ -19,7 +19,12 @@
   environment.systemPackages = [
     (pkgs.writeShellApplication {
       name = "exo365";
-      runtimeInputs = [ pkgs.powershell ];
+      runtimeInputs = [
+        pkgs.powershell
+        (pkgs.writeShellScriptBin "xdg-open" ''
+          exec microsoft-edge --profile-directory="Profile 3" "$@"
+        '')
+      ];
       text = ''
         upn=$(<"${config.age.secrets.exo365-upn.path}")
         # shellcheck disable=SC2016
