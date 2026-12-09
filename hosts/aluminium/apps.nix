@@ -22,6 +22,7 @@
       runtimeInputs = [ pkgs.powershell ];
       text = ''
         upn=$(<"${config.age.secrets.exo365-upn.path}")
+        # shellcheck disable=SC2016
         EXO365_UPN="$upn" exec pwsh -NoExit -Command '
           if (-not (Get-Module -ListAvailable ExchangeOnlineManagement)) {
             Install-Module ExchangeOnlineManagement -Scope CurrentUser -ErrorAction Stop
