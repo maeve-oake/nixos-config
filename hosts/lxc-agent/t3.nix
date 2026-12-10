@@ -1,15 +1,9 @@
+{ pkgs, ... }:
 {
-  lib,
-  pkgs,
-  ...
-}:
-{
-  services.t3-server = {
+  programs.t3code.server = {
     enable = true;
     user = "agent";
     group = "agent";
-    lan = true;
-    browserExecutable = lib.getExe pkgs.chromium;
   };
 
   environment.systemPackages = with pkgs; [
