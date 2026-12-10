@@ -13,6 +13,7 @@
     programs.direnv.enable = true;
     programs._1password.enable = true;
     programs._1password-gui.enable = true;
+    programs.t3code.enable = true;
 
     services.mcpproxy-peer = {
       enable = true;
@@ -52,9 +53,6 @@
             ms-vscode.cpptools
           ];
       })
-
-      # ai
-      t3code
 
       # shell
       wget
