@@ -51,16 +51,24 @@
       with pkgs;
       [
         # apps
-        telegram-desktop
         element-desktop
         gimp
         grok-bot
       ]
       ++ onlyArm [
+        telegram-desktop
         legcord
         firefox
       ]
       ++ onlyX86 [
+        # fix scroll lag (telegramdesktop/tdesktop#31512)
+        (telegram-desktop.overrideAttrs (old: {
+          qtWrapperArgs = old.qtWrapperArgs ++ [
+            "--set"
+            "__EGL_VENDOR_LIBRARY_FILENAMES"
+            "/dev/null"
+          ];
+        }))
         (microsoft-edge.override {
           commandLineArgs = [
             "--enable-features=TouchpadOverscrollHistoryNavigation${lib.optionalString config.hardware.nvidia.enabled ",Vulkan,VulkanFromANGLE"}"
