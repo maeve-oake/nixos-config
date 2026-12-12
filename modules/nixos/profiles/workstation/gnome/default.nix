@@ -50,6 +50,8 @@ in
       right = mkDockOption [
         "com.onepassword.OnePassword.desktop"
         "code.desktop"
+        "t3code.desktop"
+        "grok-bot.desktop"
         "org.gnome.Console.desktop"
         "org.gnome.Nautilus.desktop"
       ];
