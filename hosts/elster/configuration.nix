@@ -63,6 +63,9 @@
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1397", ATTR{idProduct}=="0508", ATTR{power/persist}="0"
   '';
 
+  #flipper udev
+  hardware.flipperzero.enable = true;
+
   # fingerprint & login
   services.fprintd = {
     enable = true;
