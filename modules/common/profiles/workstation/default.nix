@@ -44,7 +44,12 @@
           with vscode-marketplace;
           with vscode-extensions;
           [
-            ms-dotnettools.csharp
+            # TODO: remove once https://github.com/NixOS/nixpkgs/issues/431934 is resolved.
+            (ms-dotnettools.csharp.overrideAttrs (
+              lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+                env.LANG = "C";
+              }
+            ))
             ms-dotnettools.vscode-dotnet-runtime
             jnoortheen.nix-ide
             ms-vsliveshare.vsliveshare
