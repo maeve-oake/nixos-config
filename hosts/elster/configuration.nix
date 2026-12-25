@@ -94,6 +94,25 @@
     baseUrl = "https://lancache.lan.ci";
     user = config.me.username;
   };
+
+  # TODO: remove once turbo includes https://github.com/vercel/turborepo/pull/14365.
+  nixpkgs.overlays = [
+    (_: prev: {
+      turbo-unwrapped = prev.turbo-unwrapped.overrideAttrs {
+        postPatch = ''
+          substituteInPlace crates/turborepo-{cache,lsp}/src/lib.rs \
+            --replace-fail box_patterns deref_patterns
+          substituteInPlace crates/turborepo-lsp/src/lib.rs \
+            --replace-fail 'box DaemonError::VersionMismatch(message)' \
+                           'deref!(DaemonError::VersionMismatch(message))'
+          substituteInPlace crates/turborepo-cache/src/multiplexer.rs \
+            --replace-fail 'box turborepo_api_client::Error::CacheDisabled { .. }' \
+                           'deref!(turborepo_api_client::Error::CacheDisabled { .. })'
+        '';
+      };
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     # apps
     plex-desktop

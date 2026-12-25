@@ -22,6 +22,8 @@
   services.nixbot = {
     enable = true;
     packages.nixbot = pkgs.nixbot;
+    # TODO: remove once https://github.com/Mic92/nixbot/pull/334 lands.
+    packages.nix-eval-jobs = pkgs.nix-eval-jobs;
     domain = "builder.oa.ke";
     useHTTPS = true;
     proxyAuthHeader = "X-Oake-Username";
