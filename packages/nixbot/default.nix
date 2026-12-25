@@ -1,9 +1,8 @@
 { inputs, pkgs, ... }:
 let
   upstream = inputs.nixbot;
-  evaluator = pkgs.callPackage "${upstream}/packages/nix-eval-jobs.nix" { };
   package = pkgs.python3.pkgs.callPackage "${upstream}/packages/nixbot.nix" {
-    nix-eval-jobs = evaluator;
+    inherit (pkgs) nix-eval-jobs;
     nixbot-cli = pkgs.python3.pkgs.callPackage "${upstream}/packages/nixbot-cli.nix" { };
   };
 in
