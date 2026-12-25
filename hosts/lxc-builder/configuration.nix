@@ -12,6 +12,13 @@
 
   profiles.server.enable = true;
 
+  nix.settings = {
+    extra-substituters = [ "https://nix-community.cachix.org?priority=100" ];
+    extra-trusted-public-keys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+  };
+
   lxc = {
     enable = true;
     cores = 10;
