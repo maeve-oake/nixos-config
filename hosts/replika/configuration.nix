@@ -67,10 +67,11 @@
   programs.framework-privacy-bar.enable = true;
 
   # packages
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-vulkan;
-  };
+  # TODO: re-enable once https://github.com/NixOS/nixpkgs/pull/606755 reaches nixos-unstable.
+  # services.ollama = {
+  #   enable = true;
+  #   package = pkgs.ollama-vulkan;
+  # };
 
   programs.steam.enable = true;
   environment.systemPackages = with pkgs; [
