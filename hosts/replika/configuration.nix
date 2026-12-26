@@ -58,6 +58,9 @@
     "plugdev"
   ];
 
+  #flipper udev
+  hardware.flipperzero.enable = true;
+
   # fingerprint & login
   security.polkit.enable = true;
 
